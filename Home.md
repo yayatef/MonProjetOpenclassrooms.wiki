@@ -17,5 +17,6 @@ En effet, en saisissant la réponse à la question posée, "Souhaitez-vous ajout
 Le deuxième script MassUserCreate.py va permettre la création de plusieurs utilisateurs en même temps dans une unité d'organisation et dans un groupe à l'aide d'un fichier texte.
 Pour ce faire, on a utilisé la boucle "For". Cette boucle va permettre de lire le contenu de tout le fichier txt ligne par ligne en récupérant à chaque fois un paramètre de la ligne séparé par une virgule et en l'affectant dans chaque variable du paramètre correspondant et créant ainsi, à chaque ligne le compte utilisateur grâce aux paramètres récupérés. 
 
-N.B: Ce fichier doit être dans le même répertoire que le script pour permettre sa prise en compte.       
+N.B: Ce fichier .txt doit être dans le même répertoire que le script pour permettre sa prise en compte. 
+On peut également utiliser le fichier .csv à condition de modifier l'extension dans le script en remplaçant la ligne suivante "file = open('users.       
 

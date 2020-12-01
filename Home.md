@@ -6,19 +6,19 @@ L’objectif est de pouvoir aussi gérer ces postes distants via l’AD. Pour ce
 
 Contexte:
 
-Dans le but d'illustrer l'automatisation de tâches d'administration redondantes, on a créé deux scripts qui vont permettent d'automatiser la gestion des utilisateurs dans un environnement Active Directory. Ces scripts ont pour intérêt, de permettre à l'administrateur de créer des comptes utilisateurs des 10 employés du site distant dans Active Directory en un temps record et aussi de créer un compte utilisateur lorsqu'un ou deux nouveaux employés intègrent un des deux sites. 
+Dans le but d'illustrer l'automatisation de tâches d'administration redondantes, on a créé deux scripts qui vont permettent d'automatiser la gestion des utilisateurs dans un environnement Active Directory. Ces scripts ont pour intérêt, de permettre à l'administrateur de créer des comptes utilisateurs des 10 employés du site distant dans Active Directory en évitant les erreurs de saisie et en gagnant du temps, et aussi de créer un compte utilisateur lorsqu'un ou deux nouveaux employés intègrent un des deux sites. 
 
 Explication des scripts:
 
 - Le premier script CompteUtilisateur.py (script interactif), va permettre la création d'un nombre limité d'utilisateurs (un ou deux, voir trois utilisateurs) dans une unité d'organisation et dans un groupe. 
 Pour ce faire, on a utilisé la boucle "While".
-En effet, en saisissant la réponse à la question posée, "Souhaitez-vous ajouter un utilisateur (oui/non)?", tant que la réponse saisie est "oui", on saisit les paramètres prénom et nom de l'utilisateur à créer, et le script se chargera de créer l'utilisateur automatiquement en complétant automatiquement les paramètres nom complet (prénom et nom) et nom d'ouverture de session (première lettre du prénom + nom de l'utilisateur). On peut ainsi créer plusieurs utilisateurs mais la tâche deviendra fastidieuse. d'où la mise en place du deuxième script.
+En effet, en saisissant la réponse à la question posée, "Souhaitez-vous ajouter un utilisateur (oui/non)?", tant que la réponse saisie est "oui", on saisit les paramètres prénom et nom de l'utilisateur à créer, et le script se chargera de créer l'utilisateur automatiquement en complétant automatiquement les paramètres nom complet (prénom et nom) et nom d'ouverture de session (première lettre du prénom + nom de l'utilisateur). On peut ainsi créer plusieurs utilisateurs mais la tâche deviendra fastidieuse. D'où la mise en place du deuxième script.
 
-- Le deuxième script MassUserCreate.py va permettre la création de plusieurs utilisateurs en même temps dans une unité d'organisation et dans un groupe à l'aide d'un fichier csv.
-Pour ce faire, on a utilisé la boucle "For". Cette boucle va permettre de lire le contenu de tout le fichier csv ligne par ligne en récupérant à chaque fois un paramètre de la ligne séparé par une virgule et en l'affectant dans chaque variable correspondante et créant ainsi, pour chaque ligne le compte utilisateur grâce aux paramètres récupérés. Ces comptes sont crées avec un mot de passe par défaut (Azerty1#) que l'utilisateur doit changer lors de sa première connexion.
+- Le deuxième script MassUserCreate.py va permettre la création de plusieurs utilisateurs en même temps dans une unité d'organisation qu'on a nommé "Distant" et dans un groupe nommé "G_Distant" à l'aide d'un fichier csv.
+Pour ce faire, on a utilisé la boucle "For". Cette boucle va permettre de lire le contenu de tout le fichier csv ligne par ligne en récupérant à chaque fois chaque paramètre de la ligne séparé par une virgule et en l'affectant dans chaque variable correspondante et créant ainsi, pour chaque ligne le compte utilisateur grâce aux paramètres récupérés. Ces comptes sont crées avec un mot de passe par défaut (Azerty1#) que l'utilisateur changera lors de sa première connexion.
 
 N.B: Ce fichier .csv doit être dans le même répertoire que le script pour permettre sa prise en compte. 
-On peut également utiliser le fichier .txt à condition de modifier l'extension dans le script en modifiant la ligne 70 par users.txt au lieu  de users.csv (users étant le nom du fichier).
+On peut également utiliser le fichier .txt à condition de modifier l'extension dans le script sur la ligne 70. Remplacer users.txt par users.csv (users étant le nom du fichier).
 
-Synthax      
+     
 

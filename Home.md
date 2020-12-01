@@ -19,6 +19,7 @@ Pour ce faire, on a utilisé la boucle "For". Cette boucle va permettre de lire 
 
 N.B: Ce fichier .csv doit être dans le même répertoire que le script pour permettre sa prise en compte. 
 On peut également utiliser le fichier .txt à condition de modifier l'extension dans le script sur la ligne 70. Remplacer users.txt par users.csv (users étant le nom du fichier).
+Vous devrez disposer d'un contrôleur de domaine de niveau fonctionnel Windows serveur 2016 et d'un rôle ADDS.
 
      
 
